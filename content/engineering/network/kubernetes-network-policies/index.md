@@ -6,7 +6,7 @@ description: "Firewalling pods from first principles: why IP rules fail, how Net
 categories: ["networking"]
 tags: ["k8s", "security", "ebpf", "cilium"]
 ---
-A fresh Kubernetes cluster is one flat network: **every pod can open a connection to every other pod**, in every namespace, on every port. That's deliberate. It's rule 3 of the network model in part 1. It's also the reason a single compromised pod can reach your database.
+ A fresh Kubernetes cluster is one flat network: **every pod can open a connection to every other pod**, in every namespace, on every port. That's deliberate. It's rule 3 of the network model in part 1. It's also the reason a single compromised pod can reach your database.
 
 Network policies are the firewall for that flat network. This note builds them from first principles: why ordinary firewalls don't work for pods, what the NetworkPolicy API actually means, how a plugin turns YAML into kernel state, what eBPF is, how Cilium uses it, and what all of it costs in latency.
 
