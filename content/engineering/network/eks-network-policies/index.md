@@ -566,6 +566,20 @@ There are three moving parts:
 2. **`PolicyEndpoint` CRD** (`policyendpoints.networking.k8s.aws`). The controller writes its result here: "for policy X, these pod IPs are selected, and these IP/CIDR + port combinations are allowed". It's an internal object. AWS says don't modify or delete it.
 3. **Network policy agent** (`aws-network-policy-agent`). It's a second container in every `aws-node` pod. It watches the PolicyEndpoints for pods on its node and loads **eBPF programs on each pod's host-side veth**, with eBPF maps holding the allowed CIDRs and ports.
 
+The whole path of one policy, from `kubectl apply` to a packet being checked:
+
+![EKS VPC CNI network policy flow: kubectl apply to the API server, the network policy controller resolves labels to pod IPs and writes PolicyEndpoints, the node agent writes eBPF maps, and the eBPF program on each pod's veth allows or drops packets](vpc-cni-network-policy-flow.svg)
+
+1. **`kubectl apply`**: the API server saves the NetworkPolicy in etcd. On its own the policy does nothing yet.
+2. **NP controller**: watches policies, pods and namespaces, and resolves selectors like `app=orders` into actual pod IPs. You won't find it with `kubectl get pods`: it runs inside the AWS-managed control plane.
+3. **PolicyEndpoint**: the controller's output, roughly "these pods are selected, and traffic from these IPs on these ports is allowed". Inspect them with `kubectl get policyendpoints -A`; don't edit them.
+4. **Network policy agent**: reads only the PolicyEndpoints for pods on its own node, and writes the allowed IPs and ports into eBPF maps (lookup tables in the kernel).
+5. **eBPF on the pod's veth**: checks every new connection against the maps. A match is allowed, anything else is dropped. Replies to allowed connections pass automatically.
+
+When pods start or stop, steps 2–4 run again. No packet ever waits on the control plane.
+
+The same parts as a mermaid diagram, showing where each one runs:
+
 ```mermaid
 flowchart LR
     subgraph CP["EKS control plane (AWS-managed)"]
