@@ -12,7 +12,9 @@ The companion note, [Kubernetes Hardening: Production Checklists](../kubernetes-
 
 Network policies get a full section here (§5.3). For how they're enforced in the kernel, read the networking series: [Kubernetes Networking](../kubernetes-networking/), [Network Policies, eBPF and Cilium](../kubernetes-network-policies/), and [Network Policies on EKS](../eks-network-policies/).
 
-> Figures marked *Figure N* are reproduced from the NSA/CISA guide (a US government work; its figures are based on the Kubernetes documentation, CC BY 4.0). The mermaid diagrams are mine.
+> **The original guide:** [download the PDF (v1.2, 4.6 MB)](nsa-cisa-kubernetes-hardening-guide-v1.2.pdf), an unmodified copy, or read it at the [official source](https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF). It's a US government work by the NSA and CISA; its figures and examples are based on the [Kubernetes documentation](https://kubernetes.io/docs/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hosting it here is not an endorsement by either agency.
+>
+> Figures marked *Figure N* are reproduced from that guide. The mermaid diagrams are mine.
 
 ---
 
